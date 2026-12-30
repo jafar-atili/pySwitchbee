@@ -1,12 +1,12 @@
 from __future__ import annotations
 
+import asyncio
 from asyncio import Future, TimeoutError, create_task, tasks
 from dataclasses import dataclass
 from logging import getLogger
 from typing import Any, Callable
 from .central_unit import CentralUnitAPI, SwitchBeeError
 
-import async_timeout
 from aiohttp import ClientSession, ClientWebSocketResponse, WSMessage, WSMsgType
 from aiohttp.client_exceptions import ClientError, WSServerHandshakeError
 from switchbee.const import ApiAttribute, ApiCommand
@@ -227,7 +227,7 @@ class CentralUnitWsRPC(CentralUnitAPI):
         self._calls[call.call_id] = call
 
         try:
-            async with async_timeout.timeout(timeout):
+            async with asyncio.timeout(timeout):
                 await self._send_json(call.request_frame)
                 resp: dict[str, Any] = await call.resolve
         except TimeoutError as exc:

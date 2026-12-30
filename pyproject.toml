@@ -19,7 +19,7 @@ classifiers = [
   "License :: OSI Approved :: Apache Software License",
 ]
 dependencies = [ "aiohttp", "awesomeversion"]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 
 [project.urls]
 homepage = "https://pypi.org/project/pyswitchbee/"
